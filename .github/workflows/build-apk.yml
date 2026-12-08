@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Assemble original app source
+        run: cat source-parts/part-*.txt > SMART_FARM_PRO_COMPLETE.html
+
       - name: Check app source exists
         run: test -s SMART_FARM_PRO_COMPLETE.html
 
