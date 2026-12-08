@@ -6,6 +6,7 @@ on:
     paths:
       - 'SMART_FARM_PRO_COMPLETE.html'
       - 'source-parts/**'
+      - 'accounting/**'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -17,6 +18,9 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Test accounting core
+        run: node --test accounting/ledger-core.test.js
 
       - name: Set up Java
         uses: actions/setup-java@v4
