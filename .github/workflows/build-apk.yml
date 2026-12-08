@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'SMART_FARM_PRO_COMPLETE.html'
+      - 'source-parts/**'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -33,6 +34,9 @@ jobs:
 
       - name: Check app source exists
         run: test -s SMART_FARM_PRO_COMPLETE.html
+
+      - name: Correct accounting calculations in app source
+        run: python scripts/patch-accounting.py
 
       - name: Prepare Capacitor project
         run: |
